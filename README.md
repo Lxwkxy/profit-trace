@@ -26,6 +26,19 @@ python import_data.py
 
 The importer writes the eight values and their source references to `data/profit_trace.sqlite3`. Rerun it to update existing records from the CSV.
 
+## Run the web app
+
+From the repository directory, run these commands in Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe import_data.py
+.\.venv\Scripts\python.exe -m flask --app app run
+```
+
+Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) to see PTT's 2022 sales revenue and a link to the original financial statement.
+
 ## Next steps
 
 Use Flask to display the comparison and link the net profit row to management's explanation. Start with a manually selected paragraph, then add keyword search and embeddings. [PTT's 2022 Management Discussion and Analysis, page 3](https://ptt.listedcompany.com/misc/mdna/20230217-ptt-mdna-fy2022-th.pdf#page=3)
