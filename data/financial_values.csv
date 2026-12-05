@@ -1,0 +1,9 @@
+ticker,period_start,period_end,statement_scope,metric,source_label,value,unit,source_url,source_page
+PTT,2021-01-01,2021-12-31,consolidated,sales_revenue,Sales and service income,2258818487065,THB,https://ptt.listedcompany.com/misc/FS/2021/20220218-ptt-fs-fy2021-en.pdf#page=12,4
+PTT,2021-01-01,2021-12-31,consolidated,cost_of_sales,Cost of sales and services,1882251511450,THB,https://ptt.listedcompany.com/misc/FS/2021/20220218-ptt-fs-fy2021-en.pdf#page=12,4
+PTT,2021-01-01,2021-12-31,consolidated,gross_profit,Gross profit,376566975615,THB,https://ptt.listedcompany.com/misc/FS/2021/20220218-ptt-fs-fy2021-en.pdf#page=12,4
+PTT,2021-01-01,2021-12-31,consolidated,net_profit_parent,Equity holders of the Company,108363410834,THB,https://ptt.listedcompany.com/misc/FS/2021/20220218-ptt-fs-fy2021-en.pdf#page=12,4
+PTT,2022-01-01,2022-12-31,consolidated,sales_revenue,Sales and service income,3367202701454,THB,https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf,4
+PTT,2022-01-01,2022-12-31,consolidated,cost_of_sales,Cost of sales and services,2906725865808,THB,https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf,4
+PTT,2022-01-01,2022-12-31,consolidated,gross_profit,Gross profit,460476835646,THB,https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf,4
+PTT,2022-01-01,2022-12-31,consolidated,net_profit_parent,Equity holders of the Company,91174857528,THB,https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf,4

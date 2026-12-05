@@ -1,0 +1,6 @@
+__pycache__/
+/.venv/
+/data/*.sqlite3
+/data/*.sqlite3-*
+/PTT-2022-financial-statements.pdf
+/PTT-2022-MDA-th.pdf
