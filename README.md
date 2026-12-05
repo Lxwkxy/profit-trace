@@ -1,26 +1,31 @@
-# รายได้โต แต่กำไรหายไปไหน?
+# Profit Trace
 
-ขั้นแรกของ Profit Trace ใช้ Python อ่านงบรวมรายปีของ ปตท. ปี 2564–2565 จาก CSV แล้วคำนวณความเปลี่ยนแปลงของรายได้ ต้นทุน และกำไร
+How can sales grow while net profit falls? Profit Trace uses Python to compare revenue, costs, and profit in PTT's 2021 and 2022 consolidated financial statements. The project starts with eight values recorded in a CSV, each with a link and page number for the original statement.
 
-## รันตารางแรก
+## Run the comparison
 
-เปิด PowerShell ที่โฟลเดอร์โปรเจกต์แล้วรันคำสั่งนี้ ใช้ Python 3 และไลบรารีมาตรฐานที่มากับ Python
+From the repository directory, run the following command. The script uses Python 3 and its standard library.
 
-```powershell
-cd C:\VSCode\profit-trace
-python .\compare.py
+```sh
+python compare.py
 ```
 
-ผลที่ใช้ตรวจคือรายได้ **+49.07%**, กำไรขั้นต้น **+22.28%**, อัตรากำไรขั้นต้น **−3.00 จุดเปอร์เซ็นต์** และกำไรสุทธิส่วนของผู้ถือหุ้น ปตท. **−15.86%** ตัวเลขเงินใน CSV เป็นบาทเต็ม สคริปต์แปลงเป็นล้านบาทและปัดเศษเมื่อแสดงผล
+Sales and service income rose **49.07%**, gross profit rose **22.28%**, gross margin fell **3.00 percentage points**, and net profit attributable to PTT shareholders fell **15.86%**. The CSV stores amounts in whole baht. The script converts them to millions of baht and rounds them for display.
 
-## ลองตามตัวเลขกลับไปที่งบ
+## Trace a value back to the statement
 
-1. เปิด `data/financial_values.csv` แล้วดูแถว `sales_revenue` ของงวดที่สิ้นสุด `2022-12-31`
-2. เปิด `source_url` แล้วไปที่ **Statement of Income** หน้า 4 ตามเลขพิมพ์ในงบ อ่าน **Sales and service income** ในคอลัมน์ **Consolidated financial statements** ปี 2022 ค่าที่ได้ควรเป็น `3367202701454` บาท [งบปี 2565](https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf)
-3. อ่าน `read_values()` ใน `compare.py` เพื่อดูว่าค่าจาก CSV ถูกจัดตามงวดอย่างไร จากนั้นดู `gross_margin()` เพื่อไล่สูตร `กำไรขั้นต้น ÷ รายได้ × 100`
+1. Open [`data/financial_values.csv`](data/financial_values.csv) and find the `sales_revenue` row for the period ending `2022-12-31`.
+2. Follow `source_url` to the **Statement of Income**, printed page 4. Find **Sales and service income** under **Consolidated financial statements** for 2022. The amount is **3,367,202,701,454 baht**. [PTT's 2022 financial statements](https://ptt.listedcompany.com/misc/FS/2022/20230217-ptt-fs-fy2022-en.pdf)
+3. In [`compare.py`](compare.py), read `read_values()` to see how the script groups CSV rows by period. Then read `gross_margin()` to follow the calculation `gross profit ÷ sales and service income × 100`.
 
-## ขั้นถัดไป
+## Import the data into SQLite
 
-รัน `python .\import_data.py` เพื่อนำข้อมูลแปดแถวเข้า `data/profit_trace.sqlite3` พร้อม URL และเลขหน้าต้นทาง รันซ้ำได้โดยรายการเดิมจะอัปเดตจาก CSV
+```sh
+python import_data.py
+```
 
-จากนั้นให้ Flask แสดงตารางเดียวกันและเปิดหลักฐานจาก MD&A เมื่อกดรายการกำไรสุทธิ เริ่มจากย่อหน้าที่ปักไว้ด้วยมือก่อนเพิ่มการค้นด้วยคำสำคัญและ embeddings [MD&A ปี 2565 หน้า 3](https://ptt.listedcompany.com/misc/mdna/20230217-ptt-mdna-fy2022-th.pdf#page=3)
+The importer writes the eight values and their source references to `data/profit_trace.sqlite3`. Rerun it to update existing records from the CSV.
+
+## Next steps
+
+Use Flask to display the comparison and link the net profit row to management's explanation. Start with a manually selected paragraph, then add keyword search and embeddings. [PTT's 2022 Management Discussion and Analysis, page 3](https://ptt.listedcompany.com/misc/mdna/20230217-ptt-mdna-fy2022-th.pdf#page=3)
